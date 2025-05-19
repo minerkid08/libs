@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "name": "json",
+      "type": "header",
+      "export": "."
+    },
+    {
+      "name": "stb",
+      "type": "header",
+      "export": "."
+    },
+    "cutils",
+    "glad",
+    "cimgui",
+    "cglm"
+  ]
+}

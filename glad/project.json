@@ -1,0 +1,8 @@
+{
+  "name": "glad",
+  "type": "static",
+  "build": [],
+  "export": ["src"],
+  "out": "glad.a",
+  "lang": "c"
+}

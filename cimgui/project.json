@@ -1,0 +1,7 @@
+{
+  "name": "cimgui",
+  "type": "static",
+  "export": ["src"],
+  "out": "cimgui.a",
+  "lang": "c"
+}

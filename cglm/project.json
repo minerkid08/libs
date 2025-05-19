@@ -1,0 +1,6 @@
+{
+  "name": "cglm",
+  "type": "header",
+  "export": ["src"],
+  "lang": "c"
+}
