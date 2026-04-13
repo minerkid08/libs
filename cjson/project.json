@@ -1,0 +1,8 @@
+{
+  "name": "cjson",
+  "type": "static",
+  "build": [],
+  "export": ["src"],
+  "out": "cjson.a",
+  "lang": "c"
+}

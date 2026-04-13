@@ -1,0 +1,8 @@
+{
+  "name": "clib",
+  "type": "static",
+  "build": [],
+  "export": ["src"],
+  "out": "clib.a",
+  "lang": "c"
+}

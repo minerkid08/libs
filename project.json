@@ -10,9 +10,10 @@
       "type": "header",
       "export": "."
     },
-    "cutils",
+    "clib",
     "glad",
     "cimgui",
-    "cglm"
+    "cglm",
+    "cjson"
   ]
 }
