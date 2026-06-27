@@ -41,10 +41,13 @@ void dynList_resize(void** list2, int newSize)
 		header->size = newSize;
 		return;
 	}
-  dynList_reserve(list2, header->capacity * 2);
-  list = *list2;
-  header = dynList_header(list);
-	header->size = newSize;
+
+	int sizeBytes = sizeof(DynamicListHeader) + header->elemSize * newSize * 2;
+	DynamicListHeader* newList = realloc(header, sizeBytes);
+  assert(newList);
+	newList->size = newSize;
+	newList->capacity = newSize * 2;
+	*list2 = newList + 1;
 }
 
 void dynList_reserve(void** list2, int newCapacity)
@@ -58,6 +61,20 @@ void dynList_reserve(void** list2, int newCapacity)
 	DynamicListHeader* newList = realloc(header, sizeBytes);
 	assert(newList);
 	newList->capacity = newCapacity;
+	*list2 = newList + 1;
+}
+
+void dynList_trim(void** list2)
+{
+	void* list = *list2;
+	assert(list);
+	DynamicListHeader* header = dynList_header(list);
+	if (header->capacity == header->size)
+		return;
+	int sizeBytes = sizeof(DynamicListHeader) + header->elemSize * header->size;
+	DynamicListHeader* newList = realloc(header, sizeBytes);
+	assert(newList);
+	newList->capacity = header->size;
 	*list2 = newList + 1;
 }
 
