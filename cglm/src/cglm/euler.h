@@ -124,8 +124,8 @@ glm_euler_angles(mat4 m, vec3 dest) {
   m01 = m[0][1];  m11 = m[1][1];  m21 = m[2][1];
                                   m22 = m[2][2];
 
-  if (m20 < 1.0f) {
-    if (m20 > -1.0f) {
+  if (m20 <= 1.0f) {
+    if (m20 >= -1.0f) {
       thetaY = asinf(m20);
       thetaX = atan2f(-m21, m22);
       thetaZ = atan2f(-m10, m00);

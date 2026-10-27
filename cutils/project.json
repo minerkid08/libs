@@ -1,8 +1,0 @@
-{
-  "name": "cutils",
-  "type": "static",
-  "build": [],
-  "export": ["src"],
-  "out": "cutils.a",
-  "lang": "c"
-}
