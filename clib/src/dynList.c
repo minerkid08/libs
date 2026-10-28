@@ -31,9 +31,9 @@ void* dynList_new(int size, int elemSize)
 	return header + 1;
 }
 
-void dynList_resize(void** list2, int newSize)
+void dynList_resize(char** list2, int newSize)
 {
-	void* list = *list2;
+	char* list = *list2;
 	assert(list);
 	DynamicListHeader* header = dynList_header(list);
 	if (header->capacity >= newSize)
@@ -50,9 +50,9 @@ void dynList_resize(void** list2, int newSize)
 	*list2 = newList + 1;
 }
 
-void dynList_reserve(void** list2, int newCapacity)
+void dynList_reserve(char** list2, int newCapacity)
 {
-	void* list = *list2;
+	char* list = *list2;
 	assert(list);
 	DynamicListHeader* header = dynList_header(list);
 	if (header->capacity >= newCapacity)
@@ -64,9 +64,9 @@ void dynList_reserve(void** list2, int newCapacity)
 	*list2 = newList + 1;
 }
 
-void dynList_trim(void** list2)
+void dynList_trim(char** list2)
 {
-	void* list = *list2;
+	char* list = *list2;
 	assert(list);
 	DynamicListHeader* header = dynList_header(list);
 	if (header->capacity == header->size)
@@ -78,27 +78,27 @@ void dynList_trim(void** list2)
 	*list2 = newList + 1;
 }
 
-void dynList_free(void* list)
+void dynList_free(char* list)
 {
 	assert(list);
 	DynamicListHeader* header = dynList_header(list);
 	free(header);
 }
 
-int dynList_size(const void* list)
+int dynList_size(const char* list)
 {
   assert(list);
 	const DynamicListHeader* header = dynList_header(list);
 	return header->size;
 }
 
-int dynList_capacity(const void* list)
+int dynList_capacity(const char* list)
 {
 	const DynamicListHeader* header = dynList_header(list);
 	return header->capacity;
 }
 
-void* dynList_get(void* list, int i)
+void* dynList_get(char* list, int i)
 {
 	const DynamicListHeader* header = dynList_header(list);
   assert(i >= 0);
