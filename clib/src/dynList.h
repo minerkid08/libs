@@ -1,6 +1,7 @@
 #pragma once
 
 void* dynList_new(int size, int elemSize);
+void* dynList_newR(int size, int reservedSize, int elemSize);
 void dynList_resize(void** list, int newSize);
 void dynList_reserve(void** list, int newCapacity);
 void dynList_trim(void** list);

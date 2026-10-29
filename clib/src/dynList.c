@@ -7,7 +7,6 @@ typedef struct
 	int size;
 	int capacity;
 	int elemSize;
-	void* ptr;
 	int padding;
 } DynamicListHeader;
 
@@ -21,20 +20,33 @@ void* dynList_new(int size, int elemSize)
 		size = 5;
 		zero = 1;
 	}
+
 	int sizeBytes = sizeof(DynamicListHeader) + elemSize * size;
-	DynamicListHeader* header = malloc(sizeBytes + 15);
+	DynamicListHeader* header = malloc(sizeBytes);
 	assert(header);
-	unsigned long long v = (unsigned long long)header;
-	v &= ~0x0F;
-	DynamicListHeader* newHeader = (void*)v;
-	newHeader->ptr = header;
-	newHeader->elemSize = elemSize;
+
+	header->elemSize = elemSize;
 	if (zero)
-		newHeader->size = 0;
+		header->size = 0;
 	else
-		newHeader->size = size;
-	newHeader->capacity = size;
-	return newHeader + 1;
+		header->size = size;
+	header->capacity = size;
+	return header + 1;
+}
+
+void* dynList_newR(int size, int reservedSize, int elemSize)
+{
+	if (reservedSize == 0)
+		reservedSize = 5;
+
+	int sizeBytes = sizeof(DynamicListHeader) + elemSize * reservedSize;
+	DynamicListHeader* header = malloc(sizeBytes);
+	assert(header);
+
+	header->elemSize = elemSize;
+	header->size = size;
+	header->capacity = reservedSize;
+	return header + 1;
 }
 
 void dynList_resize(void** list2, int newSize)
@@ -49,12 +61,10 @@ void dynList_resize(void** list2, int newSize)
 	}
 
 	int sizeBytes = sizeof(DynamicListHeader) + header->elemSize * newSize * 2;
-	DynamicListHeader* tmp = realloc(header->ptr, sizeBytes);
-	assert(tmp);
-	unsigned long long v = (unsigned long long)tmp;
-	v &= ~0x0F;
-	DynamicListHeader* newList = (void*)v;
-	newList->ptr = newList;
+
+	DynamicListHeader* newList = realloc(header, sizeBytes);
+	assert(newList);
+
 	newList->size = newSize;
 	newList->capacity = newSize * 2;
 	*list2 = newList + 1;
@@ -67,13 +77,11 @@ void dynList_reserve(void** list2, int newCapacity)
 	DynamicListHeader* header = dynList_header(list);
 	if (header->capacity >= newCapacity)
 		return;
+
 	int sizeBytes = sizeof(DynamicListHeader) + header->elemSize * newCapacity;
-	DynamicListHeader* tmp = realloc(header->ptr, sizeBytes);
-	assert(tmp);
-	unsigned long long v = (unsigned long long)tmp;
-	v &= ~0x0F;
-	DynamicListHeader* newList = (void*)v;
-	newList->ptr = newList;
+	DynamicListHeader* newList= realloc(header, sizeBytes);
+	assert(newList);
+
 	newList->capacity = newCapacity;
 	*list2 = newList + 1;
 }
@@ -85,13 +93,11 @@ void dynList_trim(void** list2)
 	DynamicListHeader* header = dynList_header(list);
 	if (header->capacity == header->size)
 		return;
+
 	int sizeBytes = sizeof(DynamicListHeader) + header->elemSize * header->size;
-	DynamicListHeader* tmp= realloc(header, sizeBytes);
-	assert(tmp);
-	unsigned long long v = (unsigned long long)tmp;
-	v &= ~0x0F;
-	DynamicListHeader* newList = (void*)v;
-	newList->ptr = newList;
+	DynamicListHeader* newList= realloc(header, sizeBytes);
+	assert(newList);
+
 	newList->capacity = header->size;
 	*list2 = newList + 1;
 }
@@ -100,7 +106,7 @@ void dynList_free(void* list)
 {
 	assert(list);
 	DynamicListHeader* header = dynList_header(list);
-	free(header->ptr);
+	free(header);
 }
 
 int dynList_size(const void* list)
