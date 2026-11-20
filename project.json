@@ -6,6 +6,11 @@
       "export": "."
     },
     {
+      "name": "miniaudio",
+      "type": "header",
+      "export": "."
+    },
+    {
       "name": "stb",
       "type": "header",
       "export": "."
